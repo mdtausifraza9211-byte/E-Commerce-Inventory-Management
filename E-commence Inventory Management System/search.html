@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Inventory | Search Products</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">E</span>
+            <span>E-Inventory</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">▦ <span>Dashboard</span></a>
+            <a href="add-product.html" class="menu-item">＋ <span>Add Product</span></a>
+            <a href="products.html" class="menu-item">▤ <span>Product Inventory</span></a>
+            <a href="search.html" class="menu-item active">⌕ <span>Search Products</span></a>
+            <a href="update-product.html" class="menu-item">✎ <span>Update Product</span></a>
+            <a href="update-stock.html" class="menu-item">↕ <span>Update Stock</span></a>
+            <a href="low-stock.html" class="menu-item">⚠ <span>Low Stock Alerts</span></a>
+            <a href="sales.html" class="menu-item">▣ <span>Sales</span></a>
+            <a href="reports.html" class="menu-item">▥ <span>Reports</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="menu-item">◉ <span>My Profile</span></a>
+            <a href="logout.html" class="menu-item logout-link">↪ <span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-small">PRODUCT MANAGEMENT</p>
+                <h1>Search Products</h1>
+                <p class="dashboard-subtitle">Find products quickly in your inventory.</p>
+            </div>
+        </header>
+
+        <section class="search-panel">
+
+            <div class="search-panel-heading">
+                <div class="search-icon">⌕</div>
+                <div>
+                    <h2>Find Your Product</h2>
+                    <p>Search using Product ID, name or category.</p>
+                </div>
+            </div>
+
+            <div class="search-controls">
+                <input
+                    type="text"
+                    id="productSearchInput"
+                    placeholder="Enter product ID, name or category..."
+                    autocomplete="off"
+                >
+
+                <button type="button" id="searchProductBtn" class="primary-button">
+                    Search
+                </button>
+
+                <button type="button" id="clearSearchBtn" class="cancel-button">
+                    Clear
+                </button>
+            </div>
+
+            <p class="search-hint">Example: P101, Wireless Mouse, Electronics</p>
+
+        </section>
+
+        <section class="dashboard-panel search-results-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Search Results</h2>
+                    <p id="searchResultMessage">Your matching products will appear here.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="searchResultsBody">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Enter a search term to find products.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            E-Inventory Management System © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

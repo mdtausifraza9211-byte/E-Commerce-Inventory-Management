@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Inventory | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">E</span>
+                <span>E-Inventory</span>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">▦ <span>Dashboard</span></a>
+                <a href="add-product.html" class="menu-item">＋ <span>Add Product</span></a>
+                <a href="products.html" class="menu-item">▤ <span>Product Inventory</span></a>
+                <a href="search.html" class="menu-item">⌕ <span>Search Products</span></a>
+                <a href="update-product.html" class="menu-item">✎ <span>Update Product</span></a>
+                <a href="update-stock.html" class="menu-item">↕ <span>Update Stock</span></a>
+                <a href="low-stock.html" class="menu-item">⚠ <span>Low Stock Alerts</span></a>
+                <a href="sales.html" class="menu-item">▣ <span>Sales</span></a>
+                <a href="reports.html" class="menu-item">▥ <span>Reports</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="profile.html" class="menu-item">◉ <span>My Profile</span></a>
+                <a href="logout.html" class="menu-item logout-link">↪ <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="welcome-small">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="dashboard-subtitle">Welcome back! Here's your inventory overview.</p>
+                </div>
+
+                <div class="header-profile">
+                    <div class="header-avatar" id="headerAvatar">U</div>
+                    <div>
+                        <strong id="headerUserName">User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon gold-icon">▤</div>
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                    <small>Products in inventory</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">₹</div>
+                    <p>Total Inventory Value</p>
+                    <h2 id="inventoryValue">₹0</h2>
+                    <small>Current stock value</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange-icon">⚠</div>
+                    <p>Low Stock Items</p>
+                    <h2 id="lowStockItems">0</h2>
+                    <small>Items needing attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue-icon">▣</div>
+                    <p>Total Stock Units</p>
+                    <h2 id="totalStock">0</h2>
+                    <small>Units available</small>
+                </div>
+
+            </section>
+
+            <!-- LOWER CONTENT -->
+            <section class="dashboard-content-grid">
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Products</h2>
+                            <p>Your latest inventory additions</p>
+                        </div>
+                        <a href="products.html">View All →</a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentProducts">
+                                <tr>
+                                    <td colspan="4" class="empty-message">
+                                        No products added yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel quick-panel">
+                    <h2>Quick Actions</h2>
+                    <p>Manage your inventory easily</p>
+
+                    <a href="add-product.html" class="quick-action">
+                        <span>＋</span>
+                        <div>
+                            <strong>Add New Product</strong>
+                            <small>Add an item to inventory</small>
+                        </div>
+                        <b>→</b>
+                    </a>
+
+                    <a href="products.html" class="quick-action">
+                        <span>▤</span>
+                        <div>
+                            <strong>View Inventory</strong>
+                            <small>Check all your products</small>
+                        </div>
+                        <b>→</b>
+                    </a>
+
+                    <a href="low-stock.html" class="quick-action">
+                        <span>⚠</span>
+                        <div>
+                            <strong>Low Stock Alerts</strong>
+                            <small>Check items running low</small>
+                        </div>
+                        <b>→</b>
+                    </a>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                E-Inventory Management System © 2026
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
