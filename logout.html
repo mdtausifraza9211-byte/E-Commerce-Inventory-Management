@@ -1,0 +1,168 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Logout | E-Commerce Inventory Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f6f8;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .logout-card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 45px 35px;
+            text-align: center;
+            border-radius: 18px;
+            border-top: 6px solid #e5ad16;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+        }
+
+        .logout-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #fff2c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        h2 {
+            color: #292d32;
+            margin-bottom: 15px;
+            font-size: 27px;
+        }
+
+        p {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .logout-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            min-width: 140px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .confirm-logout {
+            background: #e5ad16;
+            color: #292d32;
+        }
+
+        .confirm-logout:hover {
+            background: #bd8700;
+            color: white;
+        }
+
+        .cancel-logout {
+            background: #292d32;
+            color: white;
+        }
+
+        .cancel-logout:hover {
+            background: #444;
+        }
+
+        @media(max-width: 500px) {
+            .logout-actions {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logout-card">
+
+        <div class="logout-icon">🚪</div>
+
+        <h2>Ready to Logout?</h2>
+
+        <p>
+            Are you sure you want to log out of your
+            E-Commerce Inventory Management account?
+            Your products and sales records will remain safe.
+        </p>
+
+        <div class="logout-actions">
+
+            <button
+                type="button"
+                class="confirm-logout"
+                onclick="logoutUser()">
+                Yes, Logout
+            </button>
+
+            <button
+                type="button"
+                class="cancel-logout"
+                onclick="cancelLogout()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        function logoutUser() {
+
+            const confirmLogout = confirm(
+                "Are you sure you want to logout?"
+            );
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("currentUser");
+
+                alert("You have logged out successfully!");
+
+                window.location.href = "index.html";
+            }
+        }
+
+        function cancelLogout() {
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>

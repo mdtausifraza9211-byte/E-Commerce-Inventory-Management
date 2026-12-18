@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | E-Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .profile-photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px 0 35px;
+        }
+
+        .profile-photo-label {
+            width: 135px;
+            height: 135px;
+            border: 4px solid #e5ad16;
+            border-radius: 50%;
+            background: #fff1c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .profile-photo-label:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 6px rgba(229,173,22,0.18);
+        }
+
+        .profile-photo-label img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .profile-initials {
+            font-size: 45px;
+            font-weight: 700;
+            color: #bd8700;
+        }
+
+        .photo-edit-icon {
+            position: absolute;
+            right: 2px;
+            bottom: 2px;
+            width: 34px;
+            height: 34px;
+            background: #e5ad16;
+            color: #292d32;
+            border: 3px solid white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+            z-index: 3;
+        }
+
+        .profile-photo-section p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .profile-message {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #bd8700;
+            font-weight: 600;
+        }
+
+        .profile-form {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .profile-form .form-group input:read-only {
+            background: #f1f1f1;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 600px) {
+            .profile-photo-label {
+                width: 115px;
+                height: 115px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">E-Inventory</div>
+
+        <nav>
+            <a href="dashboard.html" class="menu-item">Dashboard</a>
+            <a href="add-product.html" class="menu-item">Add Product</a>
+            <a href="products.html" class="menu-item">Product Inventory</a>
+            <a href="search.html" class="menu-item">Search Products</a>
+            <a href="update-product.html" class="menu-item">Update Product</a>
+            <a href="update-stock.html" class="menu-item">Update Stock</a>
+            <a href="low-stock.html" class="menu-item">Low Stock Alerts</a>
+            <a href="sales.html" class="menu-item">Sales</a>
+            <a href="reports.html" class="menu-item">Reports</a>
+            <a href="profile.html" class="menu-item active">My Profile</a>
+            <a href="logout.html" class="menu-item">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal account information.</p>
+            </div>
+        </header>
+
+        <section class="product-form-panel">
+
+            <div class="form-title">
+                <h2>Profile Information</h2>
+                <p>Manage your account details and profile picture.</p>
+            </div>
+
+            <!-- CLICKABLE PROFILE PHOTO -->
+            <div class="profile-photo-section">
+
+                <label for="profilePhotoInput"
+                       class="profile-photo-label"
+                       title="Click to upload profile photo">
+
+                    <span class="profile-initials" id="profileInitials">U</span>
+
+                    <img id="profilePhoto"
+                         alt="Profile Photo"
+                         style="display:none;">
+
+                    <span class="photo-edit-icon">+</span>
+
+                </label>
+
+                <input type="file"
+                       id="profilePhotoInput"
+                       accept="image/*"
+                       hidden>
+
+                <p>Click anywhere inside the circular ring to upload your photo.</p>
+
+            </div>
+
+            <!-- PROFILE FORM -->
+            <form id="profileForm" class="profile-form">
+
+                <div class="product-form-grid">
+
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text"
+                               id="profileName"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email"
+                               id="profileEmail"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel"
+                               id="profilePhone"
+                               placeholder="Enter phone number">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button">
+                        Save Changes
+                    </button>
+
+                    <button type="reset" class="cancel-button">
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="profileMessage" class="profile-message"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+
+</body>
+</html>

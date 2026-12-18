@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Inventory | Add Product</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">E</span>
+            <span>E-Inventory</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">▦ <span>Dashboard</span></a>
+            <a href="add-product.html" class="menu-item active">＋ <span>Add Product</span></a>
+            <a href="products.html" class="menu-item">▤ <span>Product Inventory</span></a>
+            <a href="search.html" class="menu-item">⌕ <span>Search Products</span></a>
+            <a href="update-product.html" class="menu-item">✎ <span>Update Product</span></a>
+            <a href="update-stock.html" class="menu-item">↕ <span>Update Stock</span></a>
+            <a href="low-stock.html" class="menu-item">⚠ <span>Low Stock Alerts</span></a>
+            <a href="sales.html" class="menu-item">▣ <span>Sales</span></a>
+            <a href="reports.html" class="menu-item">▥ <span>Reports</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="menu-item">◉ <span>My Profile</span></a>
+            <a href="logout.html" class="menu-item logout-link">↪ <span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-small">INVENTORY MANAGEMENT</p>
+                <h1>Add New Product</h1>
+                <p class="dashboard-subtitle">Add a new item to your inventory.</p>
+            </div>
+            <a href="products.html" class="secondary-button">View Inventory</a>
+        </header>
+
+        <section class="product-form-panel">
+
+            <div class="form-title">
+                <div class="form-title-icon">＋</div>
+                <div>
+                    <h2>Product Information</h2>
+                    <p>Enter the details of your new product below.</p>
+                </div>
+            </div>
+
+            <form id="addProductForm">
+
+                <div class="product-form-grid">
+
+                    <div class="form-group">
+                        <label for="productId">Product ID *</label>
+                        <input type="text" id="productId" placeholder="Enter product ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" placeholder="Enter product name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Electronics</option>
+                            <option>Clothing</option>
+                            <option>Accessories</option>
+                            <option>Furniture</option>
+                            <option>Food</option>
+                            <option>Books</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (₹) *</label>
+                        <input type="number" id="price" placeholder="Enter price" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock">Stock Quantity *</label>
+                        <input type="number" id="stock" placeholder="Enter quantity" min="0" step="1" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Product Description</label>
+                        <textarea id="description" rows="4" placeholder="Write product details..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="cancel-button">Clear Form</button>
+                    <button type="submit" class="primary-button">＋ Add Product</button>
+                </div>
+
+            </form>
+        </section>
+
+        <footer class="dashboard-footer">
+            E-Inventory Management System © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

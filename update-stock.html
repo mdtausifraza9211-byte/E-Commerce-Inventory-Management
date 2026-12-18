@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Stock | E-Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">E-Inventory</div>
+        <nav>
+            <a href="dashboard.html" class="menu-item">Dashboard</a>
+            <a href="add-product.html" class="menu-item">Add Product</a>
+            <a href="products.html" class="menu-item">Product Inventory</a>
+            <a href="search.html" class="menu-item">Search Products</a>
+            <a href="update-product.html" class="menu-item">Update Product</a>
+            <a href="update-stock.html" class="menu-item active">Update Stock</a>
+            <a href="low-stock.html" class="menu-item">Low Stock Alerts</a>
+            <a href="sales.html" class="menu-item">Sales</a>
+            <a href="reports.html" class="menu-item">Reports</a>
+            <a href="profile.html" class="menu-item">My Profile</a>
+            <a href="logout.html" class="menu-item">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Update Stock</h1>
+                <p>Manage product stock quantities easily.</p>
+            </div>
+        </header>
+
+        <section class="product-form-panel">
+
+            <div class="form-title">
+                <h2>Stock Management</h2>
+                <p>Find a product and adjust its available stock.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="stockProductId">Product ID</label>
+                <div class="search-controls">
+                    <input type="text" id="stockProductId"
+                           placeholder="Enter Product ID">
+                    <button type="button" class="primary-button"
+                            id="findStockProduct">Find Product</button>
+                </div>
+            </div>
+
+            <div id="stockProductDetails"></div>
+
+            <form id="stockUpdateForm">
+
+                <div class="product-form-grid">
+
+                    <div class="form-group">
+                        <label for="currentStock">Current Stock</label>
+                        <input type="number" id="currentStock" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stockAction">Stock Action</label>
+                        <select id="stockAction" required>
+                            <option value="add">Add Stock</option>
+                            <option value="remove">Remove Stock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stockQuantity">Quantity</label>
+                        <input type="number" id="stockQuantity"
+                               min="1" step="1" placeholder="Enter quantity" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button"
+                            id="updateStockButton" disabled>
+                        Update Stock
+                    </button>
+                    <button type="reset" class="cancel-button">Reset</button>
+                </div>
+
+            </form>
+
+            <p id="stockUpdateMessage"></p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/update-stock.js"></script>
+
+</body>
+</html>

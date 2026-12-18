@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Stock Alerts | E-Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">E-Inventory</div>
+        <nav>
+            <a href="dashboard.html" class="menu-item">Dashboard</a>
+            <a href="add-product.html" class="menu-item">Add Product</a>
+            <a href="products.html" class="menu-item">Product Inventory</a>
+            <a href="search.html" class="menu-item">Search Products</a>
+            <a href="update-product.html" class="menu-item">Update Product</a>
+            <a href="update-stock.html" class="menu-item">Update Stock</a>
+            <a href="low-stock.html" class="menu-item active">Low Stock Alerts</a>
+            <a href="sales.html" class="menu-item">Sales</a>
+            <a href="reports.html" class="menu-item">Reports</a>
+            <a href="profile.html" class="menu-item">My Profile</a>
+            <a href="logout.html" class="menu-item">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Low Stock Alerts</h1>
+                <p>Monitor products that need restocking.</p>
+            </div>
+        </header>
+
+        <section class="inventory-summary">
+
+            <div class="inventory-summary-card">
+                <h3>Low Stock Products</h3>
+                <h2 id="lowStockCount">0</h2>
+            </div>
+
+            <div class="inventory-summary-card">
+                <h3>Out of Stock</h3>
+                <h2 id="outOfStockCount">0</h2>
+            </div>
+
+            <div class="inventory-summary-card">
+                <h3>Stock Threshold</h3>
+                <h2>5 Units</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Products Requiring Attention</h2>
+                    <p>Products with 5 or fewer units available.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Available Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lowStockTableBody">
+                        <tr>
+                            <td colspan="6">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/low-stock.js"></script>
+
+</body>
+</html>

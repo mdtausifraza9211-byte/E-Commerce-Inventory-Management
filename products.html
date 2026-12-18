@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Inventory | Product Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">E</span>
+            <span>E-Inventory</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">▦ <span>Dashboard</span></a>
+            <a href="add-product.html" class="menu-item">＋ <span>Add Product</span></a>
+            <a href="products.html" class="menu-item active">▤ <span>Product Inventory</span></a>
+            <a href="search.html" class="menu-item">⌕ <span>Search Products</span></a>
+            <a href="update-product.html" class="menu-item">✎ <span>Update Product</span></a>
+            <a href="update-stock.html" class="menu-item">↕ <span>Update Stock</span></a>
+            <a href="low-stock.html" class="menu-item">⚠ <span>Low Stock Alerts</span></a>
+            <a href="sales.html" class="menu-item">▣ <span>Sales</span></a>
+            <a href="reports.html" class="menu-item">▥ <span>Reports</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="menu-item">◉ <span>My Profile</span></a>
+            <a href="logout.html" class="menu-item logout-link">↪ <span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-small">INVENTORY MANAGEMENT</p>
+                <h1>Product Inventory</h1>
+                <p class="dashboard-subtitle">Manage and monitor all your products.</p>
+            </div>
+
+            <a href="add-product.html" class="primary-button">＋ Add Product</a>
+        </header>
+
+        <section class="inventory-summary">
+            <div class="inventory-summary-card">
+                <span>Total Products</span>
+                <h2 id="inventoryTotalProducts">0</h2>
+            </div>
+
+            <div class="inventory-summary-card">
+                <span>Total Stock Units</span>
+                <h2 id="inventoryTotalStock">0</h2>
+            </div>
+
+            <div class="inventory-summary-card">
+                <span>Inventory Value</span>
+                <h2 id="inventoryTotalValue">₹0</h2>
+            </div>
+        </section>
+
+        <section class="dashboard-panel inventory-panel">
+
+            <div class="inventory-toolbar">
+                <div>
+                    <h2>All Products</h2>
+                    <p>Your complete product list</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="inventorySearch"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No products available.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="inventory-count" id="inventoryCount">
+                Showing 0 products
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            E-Inventory Management System © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
